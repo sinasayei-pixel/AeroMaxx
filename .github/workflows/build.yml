@@ -1,0 +1,13 @@
+name: Build AeroMax
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AeroMax-VST3
+          path: build/AeroMax_artefacts/Release/VST3
